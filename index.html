@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سيريانا سوفت</title>
+<link rel="icon" href="images/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Tajawal',sans-serif;background:#f0f2f7;color:#222;}
+
+/* الهيدر */
+header{
+  background:linear-gradient(135deg,#283593,#6a1b9a);
+  color:white;
+  padding:10px 20px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+header .container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+header .logo-container{
+  display:flex;
+  align-items:center;
+}
+header .logo-container img{height:50px;width:auto;margin-left:10px;}
+header h1{margin:0;font-size:1.8rem;}
+
+/* زر همبرغر */
+.hamburger{
+  display:none;
+  font-size:2rem;
+  cursor:pointer;
+  color:white;
+}
+
+/* قائمة التنقل */
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:1.1rem;
+  transition:0.3s;
+}
+nav ul li a:hover{color:#FFCA28;}
+
+/* الهيرو */
+.hero{
+  background:url('https://www.transparenttextures.com/patterns/cubes.png'),linear-gradient(to right, rgba(40,53,147,0.85), rgba(106,27,154,0.85));
+  color:white;
+  text-align:center;
+  padding:120px 20px 80px;
+  border-bottom:5px solid #FFCA28;
+}
+.hero h2,.hero p,.hero button{opacity:0;transform:translateY(40px);transition:all 1s ease-in-out;}
+.hero h2.show,.hero p.show,.hero button.show{opacity:1;transform:translateY(0);}
+.hero h2{font-size:3rem;margin-bottom:15px;font-weight:700;}
+.hero p{font-size:1.3rem;margin-bottom:25px;}
+.hero button{background:#FFCA28;border:none;padding:15px 35px;font-size:1.2rem;border-radius:12px;cursor:pointer;transition:all 0.3s;}
+.hero button:hover{background:#FFC107;transform:scale(1.05);}
+
+/* الأقسام */
+section{padding:60px 20px;max-width:1200px;margin:auto;}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+.card,.info-card{
+  background:white;border-radius:15px;padding:25px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  text-align:center;
+  transition:transform 0.6s ease-in-out,box-shadow 0.6s ease-in-out;
+  opacity:0;transform:translateY(50px);
+}
+.card.show,.info-card.show{opacity:1;transform:translateY(0);}
+.card:hover,.info-card:hover{transform:translateY(-10px);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card h3,.info-card h3{font-size:1.8rem;margin-bottom:12px;}
+.card p,.info-card p{font-size:1.2rem;color:#333;text-align:right;line-height:1.6;}
+
+/* نموذج الطلب */
+.contact-form{
+  background:white;padding:35px;border-radius:15px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  text-align:right;opacity:0;transform:translateY(50px);transition:all 0.6s ease-in-out;margin-bottom:30px;
+}
+.contact-form.show{opacity:1;transform:translateY(0);}
+.contact-form label{display:block;margin-bottom:7px;font-weight:bold;}
+.contact-form input,.contact-form textarea,.contact-form select{
+  width:100%;padding:12px;margin-bottom:15px;border:1px solid #ccc;border-radius:8px;font-size:1rem;
+}
+.contact-form button{
+  background:#6a1b9a;color:white;border:none;padding:15px 30px;font-size:1.1rem;border-radius:8px;cursor:pointer;transition:all 0.3s;width:100%;
+}
+.contact-form button:hover{background:#7b1fa2;transform:scale(1.05);}
+
+/* التواصل */
+.contact-info{
+  background:#fff3e0;padding:20px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:right;margin-top:15px;
+}
+.contact-info p{margin:8px 0;font-size:1.1rem;}
+.contact-info a.whatsapp-btn{
+  background:#25D366;color:white;padding:10px 25px;border-radius:8px;text-decoration:none;font-weight:bold;transition:transform 0.3s;margin-top:10px;display:inline-block;
+}
+.contact-info a.whatsapp-btn:hover{transform:scale(1.05);}
+
+/* الفوتر */
+footer{background:#283593;color:white;text-align:center;padding:25px;}
+footer a{color:#FFCA28;text-decoration:none;margin:0 8px;transition:all 0.3s;}
+footer a:hover{transform:scale(1.1);}
+
+/* ميديا كويريز لتجاوب الجوال */
+@media(max-width:768px){
+  .hamburger{display:block;}
+  nav ul{
+    display:none; 
+    flex-direction:column;
+    gap:10px;
+    width:100%;
+    margin-top:10px;
+    background:#283593;
+    padding:10px 0;
+    border-radius:8px;
+  }
+  nav ul.show{display:flex;}
+  .hero { padding:100px 15px 60px; }
+  .hero h2 { font-size:2rem; }
+  .hero p { font-size:1rem; }
+  .hero button { width:90%; font-size:1.1rem; padding:12px 0; }
+  .services { grid-template-columns:1fr; gap:20px; }
+  .card, .info-card, .contact-form { padding:20px; }
+}
+@media(max-width:480px){
+  header h1 { font-size:1.5rem; }
+  nav ul li a { font-size:0.95rem; }
+  .hero h2 { font-size:1.8rem; }
+  .hero p { font-size:0.95rem; }
+  .hero button { width:100%; }
+  .card h3, .info-card h3 { font-size:1.5rem; }
+  .card p, .info-card p { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="images/logo.png" alt="شعار سيريانا سوفت">
+      <h1>سيريانا سوفت</h1>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contactForm">اطلب عرضاً</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>نقود التحول الرقمي في العالم العربي</h2>
+  <p>حلول برمجية مبتكرة للشركات والأفراد بخبرة احترافية رفيعة</p>
+  <button onclick="scrollToContactForm()">اطلب عرضاً الآن</button>
+</div>
+
+<!-- قسم الخدمات بالكامل -->
+<section id="services">
+<h2 style="text-align:center;margin-bottom:40px;font-size:2.2rem;">خدماتنا</h2>
+<div class="services">
+  <div class="card"><h3>💻 تطوير تطبيقات الويب</h3><p>تصميم وتطوير مواقع وتطبيقات ويب حديثة وسريعة الاستجابة، متوافقة مع جميع الأجهزة، وتضمن تجربة مستخدم سلسة.</p></div>
+  <div class="card"><h3>📱 تطبيقات الموبايل</h3><p>تطوير تطبيقات Android و iOS بجودة عالية، واجهات مستخدم جذابة، وأداء قوي يلبي احتياجات الشركات والأفراد.</p></div>
+  <div class="card"><h3>🗂️ الأنظمة الإدارية</h3><p>حلول ERP و CRM لتسهيل إدارة الأعمال وتحسين العمليات الداخلية وزيادة الكفاءة التشغيلية.</p></div>
+  <div class="card"><h3>📊 برامج محاسبة</h3><p>برامج محاسبية دقيقة وموثوقة، تدعم التحليل المالي وإعداد التقارير بشكل احترافي.</p></div>
+  <div class="card"><h3>💾 قواعد بيانات إدارية</h3><p>تطوير قواعد بيانات متكاملة وآمنة لدعم الأعمال الإدارية بكفاءة ومرونة عالية.</p></div>
+  <div class="card"><h3>🛒 دعم التجارة الإلكترونية</h3><p>خدمات تطوير متاجر إلكترونية متكاملة مع تجربة مستخدم احترافية وسهلة الاستخدام.</p></div>
+  <div class="card"><h3>🎨 تصميم شعارات ولوغو</h3><p>ابتكار هوية بصرية احترافية تعكس شخصية العلامة التجارية وتترك انطباعًا قويًا.</p></div>
+  <div class="card"><h3>🖌️ تصميمات أخرى</h3><p>تصميمات جرافيكس، مطبوعات، واجهات تسويقية مبتكرة لدعم الأعمال وتعزيز العلامة التجارية.</p></div>
+</div>
+</section>
+
+<!-- قسم من نحن -->
+<section id="about">
+<h2 style="text-align:center;margin-bottom:40px;font-size:2.2rem;">معلومات عنا</h2>
+<div class="services">
+  <div class="info-card"><h3>👤 من نحن</h3><p>سيريانا سوفت مؤسسة رائدة في تطوير الحلول البرمجية والتقنية المبتكرة في سوريا وخارجها. نقدم خدمات احترافية للشركات والأفراد لدعم التحول الرقمي بكفاءة عالية، مع التركيز على الجودة والابتكار.</p></div>
+  <div class="info-card"><h3>🎯 أهدافنا</h3><p>نسعى لتقديم حلول متكاملة وشاملة، رفع مستوى التحول الرقمي في الشركات، تطوير بيئة تقنية مبتكرة، وضمان رضا العملاء من خلال جودة الخدمات والابتكار المستمر.</p></div>
+  <div class="info-card"><h3>🌟 رؤيتنا</h3><p>أن نكون المرجع الأول للحلول الرقمية المبتكرة في العالم العربي، ملتزمين بالتميز والاحترافية، مع تقديم تجربة فريدة للعملاء تعكس قيمة علامتهم التجارية.</p></div>
+</div>
+</section>
+<!-- نموذج الطلب -->
+<section id="contactForm">
+<h2 style="text-align:center;margin-bottom:20px;font-size:2.2rem;">اطلب عرضاً</h2>
+<div class="contact-form">
+<form id="contactFormElement">
+  <label>الاسم الكامل</label>
+  <input type="text" id="name" required>
+  
+  <label>الخدمات المطلوبة</label>
+  <select id="service" required>
+    <option value="">اختر الخدمة</option>
+    <option>تطوير تطبيقات الويب</option>
+    <option>تطبيقات الموبايل</option>
+    <option>الأنظمة الإدارية</option>
+    <option>برامج محاسبة</option>
+    <option>قواعد بيانات إدارية</option>
+    <option>تصميم شعارات ولوغو</option>
+    <option>تصميمات أخرى</option>
+    <option>دعم التجارة الإلكترونية</option>
+  </select>
+  
+  <label>وقت التسليم المفضل</label>
+  <input type="text" id="deadline" placeholder="مثال: خلال أسبوع" required>
+  
+  <button type="submit">إرسال عبر واتساب</button>
+</form>
+</div>
+
+<!-- معلومات التواصل -->
+<div class="contact-info" id="contact">
+  <p>📧 البريد الإلكتروني: <a href="mailto:dev123.ah@gmail.com">dev123.ah@gmail.com</a></p>
+  <a href="https://wa.me/963932175450?text=مرحباً" target="_blank" class="whatsapp-btn">تواصل مع المدير التنفيذي</a>
+</div>
+</section>
+
+<!-- الفوتر -->
+<footer>
+<p>© 2025 سيريانا سوفت - جميع الحقوق محفوظة</p>
+<div>
+  <a href="#" target="_blank">فيسبوك</a>
+  <a href="#" target="_blank">تويتر</a>
+  <a href="#" target="_blank">لينكدإن</a>
+</div>
+</footer>
+
+<!-- السكربتات -->
+<script>
+// زر همبرغر
+function toggleMenu(){
+  document.getElementById('navMenu').classList.toggle('show');
+}
+
+// تمرير سلس لنموذج الطلب
+function scrollToContactForm() {
+  document.querySelector('#contactForm').scrollIntoView({behavior:'smooth'});
+}
+
+// ظهور الهيرو تدريجياً
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.hero h2,.hero p,.hero button').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('show'),i*300);
+  });
+});
+
+// ظهور البطاقات تدريجياً عند الوصول
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('show');
+  });
+},{threshold:0.2});
+document.querySelectorAll('.card,.info-card,.contact-form').forEach(el=>observer.observe(el));
+
+// إرسال نموذج الطلب عبر واتساب
+document.getElementById('contactFormElement').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value;
+  const service=document.getElementById('service').value;
+  const deadline=document.getElementById('deadline').value;
+  const text=`مرحباً، اسمي ${name} وأرغب بخدمة: ${service}. وقت التسليم المفضل: ${deadline}`;
+  window.open(`https://wa.me/963932175450?text=${encodeURIComponent(text)}`,'_blank');
+});
+</script>
+
+</body>
+</html>
